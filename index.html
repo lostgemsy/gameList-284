@@ -436,8 +436,20 @@
     .perk-item .perk-icon svg { width: 17px; height: 17px; }
     .perk-item .perk-threshold { margin-left: auto; font-size: .66rem; color: var(--text-dimmer); white-space: nowrap; }
     @keyframes perkUnlock { from { opacity: .4; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
-    @media (max-width: 760px) { .games-layout { grid-template-columns: 1fr; } }
-    @media (max-width: 500px) { .game-list { flex-direction: column; } .games-heading h2 { font-size: 1.2rem; } .game-card, .leaderboard-card, .perks-card { padding: .9rem; } }
+    @media (max-width: 1100px) {
+      .games-layout { grid-template-columns: minmax(0, 1fr); }
+      .leaderboard-card { width: 100%; }
+    }
+    @media (max-width: 900px) {
+      .game-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .game-select-btn { min-width: 0; }
+      .game-select-btn .game-copy { overflow-wrap: anywhere; }
+    }
+    @media (max-width: 500px) {
+      .game-list { grid-template-columns: 1fr; }
+      .games-heading h2 { font-size: 1.2rem; }
+      .game-card, .leaderboard-card, .perks-card { padding: .9rem; }
+    }
     .games-heading h2, .game-select-btn .game-label { display: flex; align-items: center; gap: .5rem; }
     .games-heading h2 svg, .game-select-btn > svg, .game-sound-toggle svg { width: 19px; height: 19px; flex: 0 0 auto; }
     .game-select-btn { display: flex; align-items: center; gap: .6rem; }
@@ -491,6 +503,9 @@
     .message-reply { margin: .3rem 0 .15rem; padding: .4rem .55rem; border-left: 2px solid var(--accent); border-radius: 4px; background: rgba(139,124,255,.09); color: var(--text-dim); font-size: .76rem; }
     .message-audio { display: block; width: min(100%, 360px); margin-top: .35rem; height: 38px; }
     .message-sticker { display: block; max-width: min(100%, 180px); max-height: 180px; object-fit: contain; margin-top: .35rem; border-radius: 10px; }
+    .message-sticker-save { display: block; max-width: min(100%, 180px); margin-top: .35rem; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
+    .message-sticker-save:hover { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .message-sticker-save:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .message-action-btn { position: absolute; top: .4rem; right: 2.35rem; width: 26px; height: 26px; display: none; place-items: center; background: var(--surface-3); border: 1px solid var(--border-light); color: var(--text-dim); border-radius: 8px; cursor: pointer; z-index: 2; }
     .message-action-btn svg { width: 13px; height: 13px; }
     .message:hover .message-action-btn { display: grid; }
@@ -1768,7 +1783,7 @@
   </div>
 
   <div class="modal-overlay" id="stickerModal">
-    <div class="modal"><div class="modal-header"><h2>Stickers</h2><button class="modal-close" id="stickerClose" type="button" aria-label="Close stickers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg></button></div><p class="profile-photo-help">Choose one of your uploaded animated GIF stickers to send it in this chat.</p><div class="sticker-grid" id="stickerGrid"></div><input type="file" id="stickerFileInput" accept="image/gif" hidden><button class="admin-primary-btn" id="stickerUploadBtn" type="button">Upload a GIF sticker</button></div>
+    <div class="modal"><div class="modal-header"><h2>Stickers</h2><button class="modal-close" id="stickerClose" type="button" aria-label="Close stickers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg></button></div><p class="profile-photo-help">Choose one of your GIF or WebP stickers to send it. Click a sticker in chat to save it to your tray.</p><div class="sticker-grid" id="stickerGrid"></div><input type="file" id="stickerFileInput" accept="image/gif,image/webp,.gif,.webp" hidden><button class="admin-primary-btn" id="stickerUploadBtn" type="button">Upload a GIF or WebP sticker</button></div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -2940,14 +2955,21 @@
         image.decoding = 'async';
         content.appendChild(image);
       }
-      const stickerData = typeof data.sticker === 'string' && /^data:image\/gif;base64,/i.test(data.sticker) ? data.sticker : '';
+      const stickerData = typeof data.sticker === 'string' && /^data:image\/(?:gif|webp);base64,/i.test(data.sticker) ? data.sticker : '';
       if (stickerData) {
+        const saveButton = document.createElement('button');
+        saveButton.className = 'message-sticker-save';
+        saveButton.type = 'button';
+        saveButton.title = 'Save sticker to your tray';
+        saveButton.setAttribute('aria-label', 'Save this sticker to your tray');
         const sticker = document.createElement('img');
         sticker.className = 'message-sticker';
         sticker.src = stickerData;
-        sticker.alt = 'Animated sticker';
+        sticker.alt = 'Sticker — click to save';
         sticker.loading = 'lazy';
-        content.appendChild(sticker);
+        saveButton.appendChild(sticker);
+        saveButton.addEventListener('click', () => saveStickerToTray(stickerData));
+        content.appendChild(saveButton);
       }
       const audioData = typeof data.audio === 'string' && /^data:audio\/[a-z0-9.+-]+(?:;[^,]*)?;base64,/i.test(data.audio) ? data.audio : '';
       if (audioData) {
@@ -4242,7 +4264,7 @@
       } catch (error) { showToast('Could not unmute that user.', true); }
     }
 
-    /* ============ PERSONAL GIF STICKERS ============ */
+    /* ============ PERSONAL GIF AND WEBP STICKERS ============ */
     stickerBtn.addEventListener('click', () => { renderStickerGrid(); openModal(stickerModal); });
     stickerClose.addEventListener('click', () => closeModal(stickerModal));
     stickerModal.addEventListener('click', event => { if (event.target === stickerModal) closeModal(stickerModal); });
@@ -4251,31 +4273,58 @@
       const file = stickerFileInput.files && stickerFileInput.files[0];
       stickerFileInput.value = '';
       if (!file) return;
-      if (file.type !== 'image/gif') { showToast('Upload an animated GIF sticker.', true); return; }
-      if (file.size > 700 * 1024) { showToast('Choose a GIF sticker smaller than 700 KB.', true); return; }
+      const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
+      const isWebp = file.type === 'image/webp' || /\.webp$/i.test(file.name);
+      if (!isGif && !isWebp) { showToast('Choose a GIF or WebP sticker.', true); return; }
+      if (file.size > 700 * 1024) { showToast('Choose a sticker smaller than 700 KB.', true); return; }
       const key = currentUser?.username.toLowerCase();
       if (!key) return;
       const existing = Object.keys(currentStickers || {}).length;
       if (existing >= 12) { showToast('Your sticker tray is full. Remove an older sticker first.', true); return; }
       try {
-        const image = await readFileAsDataUrl(file);
+        const mimeType = isGif ? 'image/gif' : 'image/webp';
+        const image = (await readFileAsDataUrl(file)).replace(/^data:[^;]*;base64,/i, `data:${mimeType};base64,`);
         const stickerRef = push(ref(db, 'stickers/' + key));
         const stickerData = { image, at: Date.now() };
         await set(stickerRef, stickerData);
         currentStickers[stickerRef.key] = stickerData;
-        showToast('GIF sticker uploaded.');
+        showToast(`${isGif ? 'GIF' : 'WebP'} sticker uploaded.`);
         renderStickerGrid();
       } catch (error) { showToast('Could not upload that sticker.', true); }
     });
 
+    async function saveStickerToTray(image) {
+      const key = currentUser?.username.toLowerCase();
+      if (!key || !/^data:image\/(?:gif|webp);base64,/i.test(image)) return;
+      const stickers = currentStickers || {};
+      if (Object.values(stickers).some(item => item && item.image === image)) {
+        showToast('That sticker is already in your tray.');
+        return;
+      }
+      if (Object.keys(stickers).length >= 12) {
+        showToast('Your sticker tray is full. Remove an older sticker first.', true);
+        return;
+      }
+      try {
+        const stickerRef = push(ref(db, 'stickers/' + key));
+        const stickerData = { image, at: Date.now() };
+        await set(stickerRef, stickerData);
+        currentStickers[stickerRef.key] = stickerData;
+        showToast('Sticker saved to your tray.');
+        if (stickerModal.classList.contains('open')) renderStickerGrid();
+      } catch (error) {
+        showToast('Could not save that sticker.', true);
+      }
+    }
+
     function renderStickerGrid() {
       stickerGrid.replaceChildren();
       const stickers = currentStickers || {};
-      const entries = Object.entries(stickers).filter(([, item]) => item && typeof item.image === 'string' && /^data:image\/gif;base64,/i.test(item.image));
+      const entries = Object.entries(stickers).filter(([, item]) => item && typeof item.image === 'string' && /^data:image\/(?:gif|webp);base64,/i.test(item.image));
       if (!entries.length) {
         const empty = document.createElement('div');
         empty.className = 'sticker-empty';
-        empty.textContent = 'No stickers yet. Upload a GIF to start your collection.';
+        empty.textContent = 'No stickers yet. Upload a GIF or WebP to start your collection.';
         stickerGrid.appendChild(empty);
         return;
       }
@@ -4285,10 +4334,10 @@
         const choice = document.createElement('button');
         choice.className = 'sticker-choice';
         choice.type = 'button';
-        choice.title = 'Select this animated sticker';
+        choice.title = 'Select this sticker';
         const image = document.createElement('img');
         image.src = item.image;
-        image.alt = 'Custom GIF sticker';
+        image.alt = 'Custom sticker';
         choice.appendChild(image);
         choice.addEventListener('click', () => {
           pendingSticker = item.image;
