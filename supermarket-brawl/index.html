@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head>
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="author" content="offmylawn (https://offmylawn.com/)">
+  <title>Supermarket Brawl</title>
+  <script type="module" crossorigin="" src="./index-BTSPRs5N.js"></script>
+  <link rel="stylesheet" crossorigin="" href="./index-CsKTFccM.css">
+  <link rel="preload" href="./rapier-C6GCbKVJ.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+<link rel="canonical" href="https://www.crazygames.com/game/supermarket-brawl"></head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div id="vignette"></div>
+    <div id="flash"></div>
+    <div id="ripperglow"></div>
+    <div id="zflash"></div>
+    <div id="ghost"></div>
+    <div id="hurtflash"></div>
+    <div id="move-hint" class="hidden"></div>
+    <div id="crosshair"></div>
+    <div id="aim-hint" class="blink">CLICK TO AIM</div>
+    <div id="stats">
+      <div id="combo"><span id="combo-mult">x1</span><div id="combo-bar"><div id="combo-fill"></div></div></div>
+      <div id="kos">KOs 0</div>
+      <div id="coupons"></div>
+    </div>
+    <div id="wave"></div>
+    <div id="score"><div id="chaos">CHAOS 0</div><div id="rank"></div></div>
+    <div id="bossbar" class="hidden">
+      <div class="bb-name">THE STORE MANAGER</div>
+      <div class="bb-track bb-posture"><div></div></div>
+    </div>
+    <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+    <!-- After the boss bar and banner, so their lanes can make room for it (see style.css). -->
+    <div id="popup">PARRY!</div>
+    <div id="hits"></div>
+    <div id="feed"></div>
+    <div id="inventory"></div>
+  </div>
+
+  <!-- Touch controls (phones/tablets, see touch.ts): stick on the left, look and tap to slice on the right. -->
+  <div id="touch" class="hidden">
+    <div id="stick"><div id="stick-knob"></div></div>
+    <div id="t-ring"></div>
+    <div id="t-slash"></div>
+    <p class="t-hint" id="t-hint-move">MOVE</p>
+    <p class="t-hint" id="t-hint-look">TAP · <span class="sword-only">SLICE</span><span class="fists-only">PUNCH</span><br>HOLD · STAB<br>DRAG · LOOK</p>
+    <button class="tbtn" id="t-pause">II</button>
+    <button class="tbtn" id="t-weapon"><span class="fists-only">SWORD</span><span class="sword-only">FISTS</span></button>
+  </div>
+
+  <!-- A dash's kill moment: letterbox bars over everything in play (HUD and touch controls included). -->
+  <div id="killcam"><div class="kc-bar top"></div><div class="kc-bar bottom"></div><div class="kc-slash"></div></div>
+
+
+  <div id="death" class="overlay hidden">
+    <h2 class="h1">YOU GOT<br>CHECKED OUT</h2>
+    <p id="respawn-timer"></p>
+  </div>
+
+  <div id="menu" class="overlay">
+    <h1 class="logo"><img src="./logo-D1By0pAg.webp" alt="Supermarket Brawl"></h1>
+    <p id="loading">stocking shelves...</p>
+    <div id="modes">
+      <button id="mode-resume" class="btn hidden">RESUME SHIFT<span class="note" id="resume-note"></span></button>
+      <button id="mode-survival" class="btn">PLAY<span class="note" id="best"></span></button>
+      <button id="mode-sandbox" class="btn alt">SANDBOX<span class="note">FREE PLAY · NO WAVES</span><span class="lock">BEAT WAVE 10</span></button>
+      <button id="mode-store" class="btn shop">STORE<span class="note" id="store-note"></span><span class="bang hidden" id="store-bang">!</span></button>
+    </div>
+    <div id="menu-row">
+      <div id="controls"></div>
+      <div id="settings"></div>
+    </div>
+    <p id="credit">A game by <a href="https://offmylawn.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">offmylawn</a> · <a href="https://discord.gg/nTtDCezFbQ" target="_blank" rel="noopener" onclick="event.stopPropagation()">Discord</a><br><span class="music">Music: "Organic Grunge" by Kevin MacLeod (incompetech.com), CC BY 4.0</span></p>
+    <div id="board" class="board">
+      <h2>TOP SHIFTS</h2><div class="board-tabs hidden"><button data-scope="today" class="on">TODAY</button><button data-scope="season">SEASON</button><button data-scope="all">ALL TIME</button></div><p class="board-ends hidden"></p><p id="season-reward" class="hidden"></p>
+      <div class="board-scroll"><table id="board-rows"><tbody><tr><td>loading...</td></tr></tbody></table></div>
+    </div>
+    <button id="music-toggle" class="btn alt">♪ ON</button>
+    <button id="sandbox-tools" class="btn">SANDBOX TOOLS<span class="keys"> · TAB</span></button>
+    <p class="blink hidden" id="paused">PAUSED · CLICK TO RESUME</p>
+    <button id="resume" class="btn hidden">RESUME</button>
+    <button id="quit" class="btn alt hidden">MAIN MENU</button>
+  </div>
+
+  <div id="sandbox-panel" class="overlay hidden"></div>
+  <div id="store" class="overlay hidden"></div>
+
+  <div id="cards" class="overlay hidden">
+    <h2 class="h1">PICK A PERK</h2>
+    <div id="card-row"></div>
+    <button id="card-reroll" class="btn alt hidden"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="2" width="16" height="12" rx="2"></rect><path d="M6 5l5 3-5 3z"></path></svg>NEW CARDS</button>
+    <p class="small"><span class="keys">click a card or press its number</span><span class="touch-label">tap a card</span></p>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <h2 class="h1">SHIFT OVER</h2>
+    <div id="go-stats"></div>
+    <p id="go-pins"></p>
+    <form id="go-submit" class="hidden" autocomplete="off">
+      <input id="go-name" maxlength="16" placeholder="YOUR NAME" spellcheck="false">
+      <button id="go-send" class="btn" type="submit">SUBMIT SCORE</button>
+    </form>
+    <p id="go-status" class="small"></p>
+    <div id="go-buttons">
+      <button id="go-again" class="btn">PLAY AGAIN</button>
+      <div class="go-row">
+        <button id="go-store" class="btn shop">STORE<span class="bang hidden" id="go-store-bang">!</span></button>
+        <button id="go-menu" class="btn alt">MAIN MENU</button>
+      </div>
+    </div>
+    <div id="go-board" class="board hidden"><h2>TOP SHIFTS</h2><div class="board-tabs hidden"><button data-scope="today" class="on">TODAY</button><button data-scope="season">SEASON</button><button data-scope="all">ALL TIME</button></div><p class="board-ends hidden"></p><div class="board-scroll"><table id="go-board-rows"></table></div></div>
+  </div>
+
+
+
+</body></html>
