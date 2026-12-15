@@ -1,0 +1,61 @@
+{
+	"features": {
+		"highscores": 1,
+        "rewarded": 0
+	},
+	"game_i18n" : {
+		"default": {
+			"filename.png" : "fg_i18n/{lang}/images/filename.png"
+		}
+	},
+	"game_info": {
+		"client_version": "1.0.0",
+        "api_version": "2.2",
+        "forced_mode": {
+            "state": {},
+            "override": {
+            	"hide_ui": {
+		        	"description": "What UI elements should be hidden?",
+					"type": "array",
+					"values": ["score"]
+				},
+
+		        "balls": {
+		            "description": "How many balls are available. Set -1 for unlimited balls",
+		            "type": "number",
+					"min": -1,
+					"max": 99
+				}
+            }
+        },
+        "track_stats": {
+        	"shot_made": {
+        		"description": "Player shot a ball.",
+        		"params": {
+        			"shots_made": {
+        				"type": "number",
+        				"min": 1
+        			}
+        		}
+        	},
+        	"goal_scored": {
+        		"description": "Player scored a goal.",
+        		"params": {
+        			"goals_scored": {
+        				"type": "number",
+        				"min": 1
+        			}
+        		}
+        	},
+        	"hit_extra": {
+        		"description": "Player hit a bonus zone",
+        		"params": {
+        			"extra": {
+        				"type": "string",
+        				"values": ["hit_corner", "hit_flank", "hit_top", "hit_circle", "hit_bonus_ball"]
+        			}
+        		}
+        	}
+        }
+	}
+}
