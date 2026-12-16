@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+  <meta http-equiv="Content-Security-Policy" content="child-src 'self' *.allwebgames.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.wowspiele.de *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net allwebgames.com blob: games.yango.com gametok.com igrotok.com juegocasa.com playhop.com wowspiele.de yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz; connect-src 'self' *.allwebgames.com *.eponesh.com *.gameanalytics.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.unity3d.com *.website.yandexcloud.net *.wowspiele.de *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.net *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net allwebgames.com blob: data: games.yango.com gametok.com igrotok.com juegocasa.com playhop.com storage.yandexcloud.net wowspiele.de wss://*.eponesh.com:* wss://qr-games.ru:* www.google-analytics.com www.googletagmanager.com yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz yandexmetrica.com yastatic.net; default-src 'self'; font-src 'self' *.allwebgames.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.website.yandexcloud.net *.wowspiele.de *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net allwebgames.com data: fonts.gstatic.com games.yango.com gametok.com igrotok.com juegocasa.com playhop.com storage.yandexcloud.net wowspiele.de yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz yastat.net yastatic.net; frame-src 'self' *.allwebgames.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.website.yandexcloud.net *.wowspiele.de *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net allwebgames.com games.yango.com gametok.com igrotok.com juegocasa.com localhost playhop.com wowspiele.de yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz yastatic.net; img-src 'self' *.allwebgames.com *.eponesh.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.website.yandexcloud.net *.wowspiele.de *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.net *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net allwebgames.com blob: data: games.yango.com gametok.com igrotok.com juegocasa.com playhop.com storage.yandexcloud.net wowspiele.de yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz yastatic.net; media-src 'self' *.allwebgames.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.website.yandexcloud.net *.wowspiele.de *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.net *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net allwebgames.com blob: data: games.yango.com gametok.com igrotok.com juegocasa.com playhop.com storage.yandexcloud.net wowspiele.de yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz; object-src 'self' *.allwebgames.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.wowspiele.de *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net allwebgames.com blob: games.yango.com gametok.com igrotok.com juegocasa.com playhop.com wowspiele.de yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz; script-src 'self' 'unsafe-eval' 'unsafe-inline' *.allwebgames.com *.eponesh.com *.gameanalytics.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.website.yandexcloud.net *.wowspiele.de *.ya.ru *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net abt.s3.yandex.net allwebgames.com blob: data: games.yango.com gametok.com igrotok.com juegocasa.com playhop.com storage.yandexcloud.net wowspiele.de www.google-analytics.com www.googletagmanager.com ya.ru yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz yastatic.net; style-src 'self' 'unsafe-eval' 'unsafe-inline' *.allwebgames.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.website.yandexcloud.net *.wowspiele.de *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net allwebgames.com blob: data: fonts.googleapis.com games.yango.com gametok.com igrotok.com juegocasa.com playhop.com storage.yandexcloud.net wowspiele.de yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz; worker-src 'self' *.allwebgames.com *.games.yango.com *.gametok.com *.gametok.tech *.igrotok.com *.juegocasa.com *.playhop.com *.playhop.tech *.website.yandexcloud.net *.wowspiele.de *.yandex.az *.yandex.by *.yandex.co.il *.yandex.com *.yandex.com.am *.yandex.com.ge *.yandex.com.tr *.yandex.ee *.yandex.fr *.yandex.kg *.yandex.kz *.yandex.lt *.yandex.lv *.yandex.md *.yandex.ru *.yandex.tj *.yandex.tm *.yandex.ua *.yandex.uz *.yango.games-store.net allwebgames.com blob: games.yango.com gametok.com igrotok.com juegocasa.com playhop.com storage.yandexcloud.net wowspiele.de yandex.az yandex.by yandex.co.il yandex.com yandex.com.am yandex.com.ge yandex.com.tr yandex.ee yandex.fr yandex.kg yandex.kz yandex.lt yandex.lv yandex.md yandex.ru yandex.tj yandex.tm yandex.ua yandex.uz" />
+  <style>
+    html,
+    body,
+    canvas {
+      background: #151b2c
+    }
+
+    #lv-cover {
+      z-index: 120;
+      pointer-events: none;
+      opacity: 0;
+      background: #151b2c;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0
+    }
+
+    html.lv-cover #lv-cover {
+      opacity: 1
+    }
+  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#151b2c" />
+  <title>Рэгдолл Мечник</title>
+  <script>
+    (function() {
+      try {
+        var q = /[?&]lang=(\w\w)/.exec(location.search),
+          l = (q ? q[1] : navigator.language || '').toLowerCase();
+        if (!/^(ru|be|kk|uk)/.test(l)) document.documentElement.classList.add('boot-en')
+      } catch (e) {}
+    })()
+  </script>
+  <script>
+    (function() {
+      try {
+        var host = location.hostname || "";
+        if (!/poki|money3d|localhost|127\.0\.0\.1/.test(host)) return;
+        var pid = "p" + Math.random().toString(36).slice(2, 10),
+          sid = "s" + Math.random().toString(36).slice(2, 10);
+        var body = JSON.stringify({
+          k: "M-hoZu78AvbU",
+          pid: pid,
+          sid: sid,
+          rel: "9.10.73",
+          plat: /poki/.test(host) ? "poki" : "web",
+          dev: "desktop",
+          fs: new Date().toISOString().slice(0, 10),
+          v: "1.0.0",
+          ev: [{
+            n: "page_open",
+            t: Date.now(),
+            p: {
+              t: Date.now()
+            }
+          }]
+        });
+        if (navigator.sendBeacon) navigator.sendBeacon("https://money3d.ru/analytics/api/e", new Blob([body], {
+          type: "text/plain"
+        }));
+      } catch (e) {}
+    })()
+  </script>
+  <script src="/sdk.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffb21f' stroke='%231a1238' stroke-width='4'/%3E%3Cpath d='M18 46 44 20l4-4 0 6-4 4-26 26zM16 40l8 8' stroke='%231a1238' stroke-width='5' stroke-linecap='round' fill='%23fff'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin="" src="./assets/index-BuEttRSj.js"></script>
+  <link rel="modulepreload" crossorigin="" href="./assets/three.core-D9dzpl3p.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/three.module-CTQdzx62.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/bootn-fnIuvHz5.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/platform-Bx2gTaTE.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/assetv-Bh2W2qzb.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/audio-C6NL-a0x.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/trail-BrOXDyjo.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/preload-helper-BWkNvEPQ.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/physics-Cfqdypo-.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/i18n-B4b4EQOh.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/weapons-DEA2ahUE.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/apes-D42NZQZy.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/ypromo-BvjeJu8-.js" />
+  <link rel="modulepreload" crossorigin="" href="./assets/models-JdC1XyZo.js" />
+  <link rel="stylesheet" crossorigin="" href="./assets/index-BTsuTjDR.css" />
+  <link rel="preload" href="./assets/rapier-C6GCbKVJ.wasm.pack" as="fetch" crossorigin="" />
+  <link rel="preload" href="./models/mannequin.json.pack?v=klo2rbPA" as="fetch" crossorigin="" />
+  <link rel="preload" href="./models/hero/mannequin-v3.glb.pack?v=aIK1I83V" as="fetch" crossorigin="" />
+  <link rel="preload" href="./models/weapons/katana.glb.pack?v=7Ex3gAar" as="fetch" crossorigin="" />
+</head>
+
+<body>
+  <div id="lv-cover">
+    <div class="lv-mid"><img class="lv-sw" src="assets/sword.webp" alt="" />
+      <div class="lv-go" id="lv-go">Загрузка</div>
+      <div class="lv-track"><i></i></div>
+      <div class="lv-tip" id="lv-tip2"></div>
+    </div>
+  </div>
+  <style>
+    #boot {
+      z-index: 100;
+      background: #151a2b;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      transition: opacity .35s;
+      display: flex;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0
+    }
+
+    #boot.done {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    #boot .bt {
+      aspect-ratio: 720/284;
+      flex: none;
+      width: min(86vw, 560px, 76.0563vh);
+      position: relative
+    }
+
+    html.boot-en #boot .bt {
+      aspect-ratio: 720/245;
+      width: min(86vw, 560px, 88.1633vh)
+    }
+
+    #boot .bt img {
+      object-fit: contain;
+      object-position: center;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0
+    }
+
+    #boot .bt img:not([src]) {
+      visibility: hidden
+    }
+
+    #boot .bb {
+      align-items: center;
+      width: min(340px, 78vw);
+      height: 26px;
+      margin-top: 30px;
+      display: flex;
+      position: relative
+    }
+
+    #boot .bh {
+      filter: drop-shadow(0 0 6px #ffc83c4d);
+      flex: none;
+      width: 58px;
+      height: 26px
+    }
+
+    #boot .bl {
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+      background: linear-gradient(#3a4268, #272e4b);
+      flex: 1;
+      height: 12px;
+      position: relative;
+      overflow: hidden
+    }
+
+    #boot-fill {
+      background: linear-gradient(90deg, #ff9a1a, #ffd34d 70%, #fff6c8);
+      width: 10%;
+      height: 100%;
+      transition: width .25s;
+      display: block
+    }
+
+    #boot .bl:after {
+      content: "";
+      will-change: transform;
+      background: linear-gradient(90deg, #0000, #ffffffbf, #0000);
+      width: 34px;
+      animation: 1.7s ease-in-out infinite bshine;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      transform: translate(-40px)skew(-25deg)
+    }
+
+    @keyframes bshine {
+      0% {
+        transform: translate(-40px)skew(-25deg)
+      }
+
+      70%,
+      to {
+        transform: translate(min(340px, 78vw))skew(-25deg)
+      }
+    }
+
+    #boot .rn {
+      bottom: 16px;
+      left: calc(58px + (100% - 78px) * var(--p, .1));
+      stroke: #e8ecff;
+      stroke-width: 3px;
+      stroke-linecap: round;
+      fill: none;
+      width: 30px;
+      height: 38px;
+      margin-left: -15px;
+      transition: left .25s;
+      position: absolute;
+      overflow: visible
+    }
+
+    #boot .rn .lg,
+    #boot .rn .ar {
+      transform-box: fill-box;
+      transform-origin: 50% 0;
+      animation: .36s steps(4, end) infinite alternate bleg
+    }
+
+    #boot .rn .b {
+      animation-direction: alternate-reverse
+    }
+
+    #boot .rn .ar {
+      animation-duration: .36s
+    }
+
+    #boot .rn g {
+      animation: .18s steps(2, end) infinite alternate bbob
+    }
+
+    @keyframes bleg {
+      0% {
+        transform: rotate(-32deg)
+      }
+
+      to {
+        transform: rotate(32deg)
+      }
+    }
+
+    @keyframes bbob {
+      to {
+        transform: translateY(-1.5px)
+      }
+    }
+
+    #boot .bs {
+      color: #8d96b8;
+      font: 13px system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif
+    }
+
+    #boot .tp {
+      color: #aab3d6;
+      text-align: center;
+      max-width: min(420px, 86vw);
+      min-height: 2.6em;
+      font: 600 14px/1.3 system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif
+    }
+
+    @media (max-aspect-ratio:3/4) {
+      #boot .bt {
+        width: min(88vw, 560px, 65.9155vh)
+      }
+
+      html.boot-en #boot .bt {
+        width: min(88vw, 560px, 76.4082vh)
+      }
+    }
+
+    @media (max-height:420px) {
+      #boot {
+        gap: 12px
+      }
+
+      #boot .bt {
+        width: min(70vw, 420px, 55.7746vh)
+      }
+
+      html.boot-en #boot .bt {
+        width: min(70vw, 420px, 64.6531vh)
+      }
+
+      #boot .bb {
+        margin-top: 24px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      #boot .bl:after,
+      #boot .rn * {
+        animation: none
+      }
+    }
+
+    #hold {
+      z-index: 90;
+      color: #ffd34d;
+      pointer-events: none;
+      background: #151a2b;
+      border-radius: 10px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      font: 700 13px system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif;
+      display: flex;
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translate(-50%)
+    }
+
+    #hold[hidden] {
+      display: none
+    }
+
+    #hold .bb {
+      background: #2a3150;
+      border-radius: 6px;
+      width: 72px;
+      height: 8px;
+      overflow: hidden
+    }
+
+    #hold .bb i {
+      background: #ffd34d;
+      width: 40%;
+      height: 100%;
+      animation: .8s ease-in-out infinite holdbar;
+      display: block
+    }
+
+    @keyframes holdbar {
+      0% {
+        transform: translate(-120%)
+      }
+
+      to {
+        transform: translate(280%)
+      }
+    }
+  </style>
+  <div id="boot">
+    <div class="bt"><img id="boot-logo" alt="" width="720" height="284" decoding="sync" /></div>
+    <div class="bb"><svg class="bh" viewbox="0 0 58 26">
+        <circle cx="6" cy="13" r="5" fill="#ffb21f" stroke="#8a5a00" stroke-width="2"></circle>
+        <rect x="10" y="9" width="34" height="8" rx="3" fill="#6b4422"></rect>
+        <path d="M15 9v8M21 9v8M27 9v8M33 9v8M39 9v8" stroke="#4a2c14" stroke-width="2"></path>
+        <rect x="44" y="1" width="9" height="24" rx="3" fill="#ffb21f" stroke="#8a5a00" stroke-width="2"></rect>
+        <rect x="53" y="8" width="5" height="10" fill="#c98a1a"></rect>
+      </svg><span class="bl"><i id="boot-fill"></i></span><svg class="rn" viewbox="-4 -4 30 38">
+        <g>
+          <circle cx="11" cy="5" r="4"></circle>
+          <path d="M11 9v10"></path>
+          <path class="ar" d="M11 11v8"></path>
+          <path class="ar b" d="M11 11v8"></path>
+          <path class="lg" d="M11 19v10"></path>
+          <path class="lg b" d="M11 19v10"></path>
+        </g>
+      </svg></div>
+    <div class="tp" id="boot-tip"></div>
+    <div class="bs">…</div>
+  </div>
+  <script>
+    (function() {
+      try {
+        window.__logoRu = "boot/logo-ru.webp";
+        window.__logoEn = "boot/logo-en.webp";
+        window.__bootBrand = function(code) {
+          var ru = /^(ru|be|kk|uk)/.test(String(code || '').toLowerCase());
+          document.documentElement.classList.toggle('boot-en', !ru);
+          var im = document.getElementById('boot-logo');
+          if (im) {
+            var want = ru ? 'ru' : 'en';
+            if (im.getAttribute('data-k') !== want) {
+              im.src = ru ? window.__logoRu : window.__logoEn;
+              im.setAttribute('data-k', want);
+              im.alt = ru ? 'Рэгдолл Мечник' : 'Ragdoll Swordsman'
+            }
+          }
+          document.title = ru ? 'Рэгдолл Мечник' : 'Ragdoll Swordsman'
+        };
+        var q = /[?&]lang=(\w\w)/.exec(location.search),
+          l = (q ? q[1] : navigator.language || '').toLowerCase();
+        window.__bootBrand(l);
+        var T = /^tr/.test(l) ? ["Kafaya vur: daha çok acıtır", "Düşmanları suya ve dikenlere it", "Kasaları ve sandıkları kır: içinde para var", "Mağazada can ve hasarı geliştir", "Dikenlerden zıplayarak kurtulabilirsin"] : /^(ru|be|kk|uk)/.test(l) ? ["Бей в голову: так больнее", "Сталкивай врагов в воду и на шипы", "Разбивай ящики и сундуки: внутри монеты", "Прокачай здоровье и урон в магазине", "С шипов можно слезть прыжком"] : ["Aim for the head: it hurts more", "Knock enemies into water and onto spikes", "Break crates and chests: coins inside", "Upgrade health and damage in the shop", "Jump to get off the spikes"],
+          e = document.getElementById('boot-tip');
+        var tip = T[Math.random() * T.length | 0];
+        if (e) e.textContent = tip;
+        var ru = /^(ru|be|kk|uk)/.test(l),
+          w = document.getElementById('lv-go'),
+          t2 = document.getElementById('lv-tip2');
+        if (w) w.textContent = ru ? 'Загрузка' : (/^tr/.test(l) ? 'Yükleniyor' : 'Loading');
+        if (t2) t2.textContent = tip
+      } catch (x) {}
+    })()
+  </script>
+  <script>
+    (function() {
+      try {
+        var f = document.getElementById('boot-fill');
+        if (!f) return;
+        var t0 = Date.now(),
+          id = setInterval(function() {
+            if (!f.isConnected) {
+              clearInterval(id);
+              return;
+            }
+            var w = parseFloat(f.style.width) || 10;
+            if (w > 28) {
+              clearInterval(id);
+              return;
+            }
+            var k = Math.min(1, (Date.now() - t0) / 2800),
+              p = 10 + 16 * (1 - Math.pow(1 - k, 2));
+            f.style.width = p.toFixed(1) + '%';
+            var b = document.getElementById('boot');
+            if (b) b.style.setProperty('--p', (p / 100).toFixed(3));
+          }, 180);
+      } catch (e) {}
+    })();
+  </script>
+  <div id="hold" hidden="">
+    <div class="bb"><i></i></div><span>Загрузка</span>
+  </div>
+  <canvas id="game" style="background:#151b2c"></canvas>
+  <div id="ui">
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="hpbar"><i class="ic i-heart"></i>
+          <div class="hp-track">
+            <div id="hp-fill"></div><span id="hp-text">100</span>
+          </div><span id="lives" class="lives" aria-hidden="true"></span><i id="inj" class="inj hidden"></i>
+        </div>
+        <div class="lvl-chip"><span id="plevel">1</span>
+          <div class="xpbar">
+            <div id="xp-fill"></div>
+          </div>
+        </div>
+        <button id="room-chip" class="hidden" type="button" title="Скопировать код (K)" aria-label="Код комнаты"><span class="rc-l">Комната</span><b id="rc-code"></b><kbd class="rc-k">K</kbd><svg class="rc-cp" viewbox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+            <path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"></path>
+          </svg></button>
+        <div id="feed"></div>
+      </div>
+      <div class="hud-res">
+        <div class="res" data-k="money"><i class="ic i-coin"></i><b id="r-money">0</b></div>
+        <div class="res" data-k="wood"><i class="ic i-wood"></i><b id="r-wood">0</b></div>
+        <div class="res" data-k="metal"><i class="ic i-metal"></i><b id="r-metal">0</b></div>
+        <div class="res" data-k="cloth"><i class="ic i-cloth"></i><b id="r-cloth">0</b></div>
+        <div id="combo" class="hidden"></div>
+      </div>
+      <div id="hud-weapon" title="Сменить оружие"><b class="key hw-key">T</b><i id="hw-ico" class="it"></i><i id="hw-badge" class="hw-badge it" hidden=""></i><b id="hw-act" class="hw-act">Активно</b>
+        <div>
+          <div id="hw-name"></div>
+          <div id="hw-ammo"></div>
+        </div>
+      </div>
+      <div id="hud-gadget" class="hidden"><b id="hg-ico"></b>
+        <div>
+          <div id="hg-name"></div>
+          <div id="hg-ammo"></div>
+        </div>
+      </div>
+      <div class="hud-center" id="hud-c">
+        <div id="banner" class="hidden"></div>
+        <div id="level-name"></div>
+        <div id="enemies-left"></div>
+        <div id="boss-bar" class="hidden"><i class="ic i-boss"></i>
+          <div class="bb-body"><span>ГОРИЛЛА</span>
+            <div><i id="boss-fill"></i></div>
+          </div>
+        </div>
+      </div>
+      <div id="promo-chip" class="hidden"></div>
+      <button id="btn-pause" class="icon-btn" type="button" title="Пауза" aria-label="Пауза"><i class="ic i-pause"></i></button>
+      <button id="btn-titan" class="btn gold" type="button" aria-label="Титан"><b>60</b><i class="tn-x" aria-label="Закрыть">×</i></button>
+      <div id="mp-info" class="hidden"></div>
+      <div id="killfeed"></div>
+      <div id="joy">
+        <div id="joy-knob"></div>
+      </div>
+      <button id="btn-attack" class="touch-btn" type="button" data-ico="attack" aria-label="Удар"><i class="ic i-attack"></i><i class="ic i-shoot"></i></button>
+      <button id="btn-jump" class="touch-btn small" type="button" data-ico="jump" aria-label="Прыжок"><i class="ic i-jump"></i></button>
+      <button id="btn-bomb" class="touch-btn small bomb" type="button" data-ico="bomb" aria-label="Бомба"><i class="ic i-bomb"></i></button>
+      <button id="btn-kick" class="touch-btn small kick" type="button" data-ico="kick" aria-label="Пинок"><i class="ic i-kick"></i></button>
+      <button id="btn-grab" class="touch-btn small grab" type="button" data-ico="grab" aria-label="Хват"><i class="ic i-grab"></i></button>
+      <button id="btn-crouch" class="touch-btn small crouch" type="button" data-ico="crouch" aria-label="Присесть"><i class="ic i-crouch"></i></button>
+      <button id="btn-gadget" class="touch-btn small gadget hidden" type="button"><i class="ic i-grapple"></i></button>
+      <div id="acts">
+        <button class="act" data-a="attack" type="button" title="Удар (F)" aria-label="Удар"><i class="ic i-attack"></i><b class="key">F</b><span class="cap">Удар</span></button>
+        <button class="act" data-a="kick" type="button" title="Пинок (C)" aria-label="Пинок"><i class="ic i-kick"></i><b class="key">C</b><span class="cap">Пинок</span></button>
+        <button class="act" data-a="bomb" type="button" title="Бомба (G)" aria-label="Бомба"><i class="ic i-bomb"></i><b class="key">G</b><span class="cap">Бомба</span></button>
+        <button class="act" data-a="grab" type="button" title="Хват (X)" aria-label="Хват"><i class="ic i-grab"></i><b class="key">X</b><span class="cap">Хват</span></button>
+        <button class="act" data-a="crouch" type="button" title="Присесть (Z, держать)" aria-label="Присесть"><i class="ic i-crouch"></i><b class="key">Z</b><span class="cap">Присесть</span></button>
+      </div>
+      <div id="ptr-hint" class="hidden">Tab: вернуть курсор</div>
+      <div id="grab-meter" class="hidden">
+        <div class="gm-in"><i class="gm-frame"></i><i class="gm-fill"></i></div>
+      </div>
+      <button id="btn-escape" type="button">Вырваться <b>5</b></button>
+      <div id="grab-safe"></div>
+      <div id="grab-burst"></div>
+      <div id="aword"></div>
+    </div>
+    <div id="hurt"></div>
+    <div id="popups"></div>
+    <!-- Main menu -->
+    <div id="menu" class="screen">
+      <div class="menu-bg"></div>
+      <div class="menu-top">
+        <button class="rbtn" id="m-settings" type="button" title="Настройки" aria-label="Настройки"><i class="ic i-settings"></i></button>
+      </div>
+      <div class="menu-inner">
+        <h1 class="logo-text"><span class="l1">РЭГДОЛЛ</span><span class="l2">МЕЧНИК</span></h1>
+        <div class="menu-buttons">
+          <button class="btn primary big lure" id="m-play" type="button"><i class="ic i-play"></i><span class="bl">Играть<small id="m-level">Уровень 1</small></span></button>
+          <div class="row">
+            <button class="btn online" id="m-online" type="button"><i class="ic i-swords"></i><span class="bl">Онлайн<small id="m-online-note" class="hidden">Не работает</small></span></button>
+            <button class="btn shop" id="m-shop" type="button"><i class="ic i-shop"></i><span class="bl">Магазин</span></button>
+          </div>
+        </div>
+        <p id="lb-line" class="lb-line" hidden=""></p>
+      </div>
+    </div>
+    <!-- Generic modal -->
+    <div id="modal" class="screen hidden">
+      <div class="panel" id="panel"></div>
+    </div>
+    <div id="rdy-pop" class="hidden">
+      <p id="rdy-q"></p>
+      <div id="rdy-l"></div>
+      <div class="vote-row"><button id="rdy-b" type="button">Готов к бою</button><b id="rdy-c"></b><span id="rdy-s"></span></div>
+    </div>
+    <div id="vote-pop" class="hidden">
+      <p id="vote-q"></p>
+      <div class="vote-row"><button id="vote-yes" type="button">Да</button><button id="vote-no" type="button">Нет</button><b id="vote-sec">10</b><span id="vote-c"></span></div>
+    </div>
+    <div id="toast"></div>
+    <div id="fly"></div>
+  </div>
+</body>
+
+</html>
